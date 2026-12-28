@@ -1,0 +1,6 @@
+pyspark==3.5.3
+psycopg[binary]
+pyyaml
+pytest
+setuptools
+pydbzengine==3.7.1.0  # integration test only

@@ -1,0 +1,7 @@
+state/
+state-local/
+__pycache__/
+.pytest_cache/
+logs/
+*.log
+.git

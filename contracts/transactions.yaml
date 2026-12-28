@@ -1,0 +1,12 @@
+# Data contract between the payments source and the lakehouse.
+name: bank.transactions
+version: 1
+key: id
+on_extra_columns: quarantine   # or: ignore
+columns:
+  - {name: id,         type: bigint,          required: true, min: 1}
+  - {name: account_id, type: string,          required: true, pattern: '^ACC[0-9]{8}$'}
+  - {name: amount,     type: 'decimal(12,2)', required: true, min: 0.01, max: 1000000}
+  - {name: currency,   type: string,          required: true, allowed: [USD, EUR, GBP, INR]}
+  - {name: status,     type: string,          required: true, allowed: [PENDING, SETTLED, FAILED]}
+  - {name: event_time, type: timestamp,       required: true, max_future_minutes: 10}
